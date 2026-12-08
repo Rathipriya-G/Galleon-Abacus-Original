@@ -10,7 +10,7 @@ Slide the rigging beads to make every abacus column equal its ledger target. Sea
 - **Level 2 — The Cannon Gauntlet:** a high-pressure lower deck. Cannon ballast reduces deck stability and mirror panels rotate during the challenge.
 
 ## Controls
-- Mouse/touch: select a bead, then use the slide buttons.
+- Mouse/touch: tap a bead to add it to or remove it from the column. Use the slide buttons to move an active bead along its rail.
 - Keyboard: **← / →** slide the selected bead, **1–3** select a column, **Enter** locks the ledger, **R** restarts the level.
 - Use the sound button to toggle feedback tones.
 
@@ -18,7 +18,10 @@ Slide the rigging beads to make every abacus column equal its ledger target. Sea
 Open `index.html` in a modern browser. No build tools or dependencies are required.
 
 ## Technology
-HTML5, CSS3, JavaScript, Canvas-free DOM rendering for crisp responsive interactions.
+HTML5, CSS3, JavaScript, and Canvas scenery with DOM-based abacus controls for responsive interactions.
+
+## Records
+The best successful completion time for each level is saved locally in the browser on that device.
 
 ## Compatibility
 Designed for desktop, tablet, and mobile browsers.

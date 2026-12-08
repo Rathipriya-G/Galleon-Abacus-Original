@@ -2,15 +2,13 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const levels=[
-{name:'THE CALIBRATION HOLD',eyebrow:'LEVEL 01 / TRAINING DECK',time:90,targets:[5,7,4],values:[[1,2,3],[1,2,3],[1,2,3]],hazard:false,guide:'Slide beads with the arrow buttons or ← / →. Each column must equal its gold ledger target. Select a bead, move it, then lock the ledger.'},
-{name:'THE CANNON GAUNTLET',eyebrow:'LEVEL 02 / LOWER GUN DECK',time:105,targets:[8,6,9],values:[[1,2,3,4],[1,2,3],[2,3,4]],hazard:true,guide:'The cannons are rolling and mirror panels turn 45° when toggled. Balance all three columns and lock the ledger before the deck destabilizes.'}
+{name:'THE CALIBRATION HOLD',eyebrow:'LEVEL 01 / TRAINING DECK',time:90,targets:[5,5,3],values:[[1,2,3],[1,2,3],[1,2,3]],hazard:false,guide:'Slide beads with the arrow buttons or ← / →. Each column must equal its gold ledger target. Select a bead, move it, then lock the ledger.'},
+{name:'THE CANNON GAUNTLET',eyebrow:'LEVEL 02 / LOWER GUN DECK',time:105,targets:[7,5,7],values:[[1,2,3,4],[1,2,3],[2,3,4]],hazard:true,guide:'The cannons are rolling and mirror panels turn 45° when toggled. Balance all three columns and lock the ledger before the deck destabilizes.'}
 ];
 let levelIndex=0,beads=[],selected={col:0,index:0},remaining=0,stability=100,timerId=null,started=false,finished=false,mirror=false,cannonTick=0,sound=true,audioCtx=null;
 function setupLevel(index){
-clearInterval(timerId);levelIndex=index;const cfg=levels[index];beads=cfg.values.map(row=>row.map((_,i)=>i<Math.max(1,Math.round(cfg.targets[beads?.length||0]/(row.length+1)))?true:false));
-beads=cfg.values.map((row,c)=>row.map((_,i)=>i<cfg.targets[c]?true:false)); // Initial sums are deliberately partial; player completes each column.
-beads=cfg.values.map((row,c)=>{let a=row.map(()=>false),sum=0;for(let i=0;i<row.length;i++){if(sum+row[i]<=Math.floor(cfg.targets[c]*.45)){a[i]=true;sum+=row[i];}}return a;});
-selected={col:0,index:0};remaining=cfg.time;stability=100;mirror=false;cannonTick=0;finished=false;started=true;
+clearInterval(timerId);levelIndex=index;const cfg=levels[index];beads=cfg.values.map((row,c)=>{let a=row.map(()=>false),sum=0;for(let i=0;i<row.length;i++){if(sum+row[i]<=Math.floor(cfg.targets[c]*.45)){a[i]=true;sum+=row[i];}}return a;});
+selected={col:0,index:Math.max(0,beads[0].findIndex(Boolean))};remaining=cfg.time;stability=100;mirror=false;cannonTick=0;finished=false;started=true;
 $('intro').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
 $('levelEyebrow').textContent=cfg.eyebrow;$('levelTitle').textContent=cfg.name;$('instruction').textContent=cfg.guide;$('stage').textContent=String(index+1).padStart(2,'0')+'—02';
 $('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';
@@ -27,9 +25,10 @@ $('selectedReadout').textContent='COLUMN '+String.fromCharCode(65+selected.col)+
 $('hazardBar').style.width=stability+'%';$('hazardBar').style.background=stability<35?'var(--red)':stability<65?'var(--gold)':'var(--green)';
 }
 function move(delta){
-if(!started||finished)return;const c=selected.col,i=selected.index,n=i+delta;if(n<0||n>=beads[c].length)return;
-const current=beads[c][i],next=beads[c][n];if(current===next){beads[c][i]=!current;beads[c][n]=current;}else{beads[c][i]=next;beads[c][n]=current;}
-selected.index=n;playTone(270+value(c,n)*60);render();
+if(!started||finished)return;const c=selected.col,i=selected.index;if(!beads[c][i]){$('instruction').textContent='That rail slot is empty. Select a glowing gold bead before sliding.';return;}
+let n=i+delta;while(n>=0&&n<beads[c].length&&beads[c][n])n+=delta;
+if(n<0||n>=beads[c].length){$('instruction').textContent='The bead has no open slot in that direction. Try the other arrow.';return;}
+beads[c][i]=false;beads[c][n]=true;selected.index=n;playTone(270+value(c,n)*60);render();
 }
 function select(c,i){if(finished)return;selected={col:c,index:i};render();playTone(180);}
 function tick(){

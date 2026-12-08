@@ -1,0 +1,11 @@
+# Manual test checklist
+- Intro screen loads and Enter the Wreck starts Level 1.
+- Beads can be selected with pointer/touch.
+- Arrow controls and keyboard arrows move the selected bead.
+- Column totals and target progress update after every move.
+- Incorrect lock lowers stability; correct lock wins.
+- Level 1 win advances to Level 2.
+- Level 2 hazard updates stability and rotates the deck presentation.
+- Timer expiry ends the round.
+- Restart resets current level and timer.
+- Layout remains usable at narrow mobile widths.

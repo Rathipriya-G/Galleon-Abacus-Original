@@ -11,7 +11,7 @@ clearInterval(timerId);levelIndex=index;const cfg=levels[index];beads=cfg.values
 selected={col:0,index:0};remaining=cfg.time;stability=100;mirror=false;cannonTick=0;finished=false;started=true;
 $('intro').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
 $('levelEyebrow').textContent=cfg.eyebrow;$('levelTitle').textContent=cfg.name;$('instruction').textContent=cfg.guide;$('stage').textContent=String(index+1).padStart(2,'0')+'—02';
-$('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';$('mirrorBtn').classList.toggle('hidden',!cfg.hazard);$('cannonBallast').parentElement.classList.toggle('hidden',!cfg.hazard);
+$('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';$('mirrorBtn').classList.toggle('hidden',!cfg.hazard);$('cannonBallast').parentElement.classList.toggle('hidden',!cfg.hazard);$('cannonBallast').style.left='8%';
 render();timerId=setInterval(tick,1000);
 }
 function value(col,i){return levels[levelIndex].values[col][i];}

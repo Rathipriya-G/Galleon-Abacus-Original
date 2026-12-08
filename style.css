@@ -25,3 +25,6 @@ main{padding:45px 0 55px}.panel,.game-panel{background:linear-gradient(145deg,#1
 button:focus-visible{outline:2px solid #f0cb87;outline-offset:3px}
 .bead:focus-visible{outline:2px solid #fff2c8;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#oceanCanvas{opacity:.12}}
+
+#timer.urgent{color:var(--red);animation:ledger-pulse .75s ease-in-out infinite alternate}
+@keyframes ledger-pulse{from{text-shadow:0 0 0 transparent}to{text-shadow:0 0 16px #df725d99}}

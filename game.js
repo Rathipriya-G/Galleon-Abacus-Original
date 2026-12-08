@@ -11,7 +11,7 @@ clearInterval(timerId);levelIndex=index;const cfg=levels[index];beads=cfg.values
 selected={col:0,index:0};remaining=cfg.time;stability=100;mirror=false;cannonTick=0;finished=false;started=true;
 $('intro').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
 $('levelEyebrow').textContent=cfg.eyebrow;$('levelTitle').textContent=cfg.name;$('instruction').textContent=cfg.guide;$('stage').textContent=String(index+1).padStart(2,'0')+'—02';
-$('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';$('mirrorBtn').classList.toggle('hidden',!cfg.hazard);
+$('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';$('mirrorBtn').classList.toggle('hidden',!cfg.hazard);$('cannonBallast').parentElement.classList.toggle('hidden',!cfg.hazard);
 render();timerId=setInterval(tick,1000);
 }
 function value(col,i){return levels[levelIndex].values[col][i];}
@@ -35,7 +35,7 @@ selected.index=n;playTone(270+value(c,n)*60);render();
 }
 function select(c,i){if(finished)return;selected={col:c,index:i};beads[c][i]=!beads[c][i];$('instruction').textContent=beads[c][i]?'Bead slid onto the rail. Its value is now counted in this column.':'Bead slid off the rail. The column sum has decreased.';render();playTone(180);}
 function tick(){
-if(finished)return;remaining--;if(levelIndex===1){cannonTick++;if(cannonTick%7===0){stability=Math.max(0,stability-7);$('hazardText').textContent='CANNON BALLAST SHIFT! Stability dropping — finish the ledger!';}if(cannonTick%11===0){mirror=!mirror;$('hazardText').textContent=mirror?'MIRROR PANELS ROTATED 45° — the rails are shifting!':'Mirrors return to alignment. Keep balancing!';$('abacus').classList.toggle('mirrors-turned',mirror);render();}}
+if(finished)return;remaining--;if(levelIndex===1){cannonTick++;$('cannonBallast').style.left=(8+(cannonTick*13)%84)+'%';if(cannonTick%7===0){stability=Math.max(0,stability-7);$('hazardText').textContent='CANNON BALLAST SHIFT! Stability dropping — finish the ledger!';}if(cannonTick%11===0){mirror=!mirror;$('hazardText').textContent=mirror?'MIRROR PANELS ROTATED 45° — the rails are shifting!':'Mirrors return to alignment. Keep balancing!';$('abacus').classList.toggle('mirrors-turned',mirror);render();}}
 else if(remaining%15===0){$('hazardText').textContent='The tide is rising. Keep your sums aligned.';}
 if(remaining<=0||stability<=0){end(false);return;}render();
 }

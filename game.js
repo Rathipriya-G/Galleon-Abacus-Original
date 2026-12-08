@@ -49,4 +49,17 @@ $('abacus').addEventListener('click',e=>{const bead=e.target.closest('.bead');if
 $('mirrorBtn').addEventListener('click',()=>{if(levelIndex!==1||finished)return;mirror=!mirror;$('hazardText').textContent=mirror?'MIRROR PANELS ROTATED 45° — the reflected rigging has shifted!':'Mirror panels returned to their original alignment.';$('abacus').classList.toggle('mirrors-turned',mirror);render();playTone(430);});
 $('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundLabel').textContent=sound?'SOUND ON':'SOUND OFF';$('soundBtn').textContent=sound?'♫':'♪';});
 document.addEventListener('keydown',e=>{if(!started||finished)return;if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.key==='Enter')lock();if(e.key.toLowerCase()==='r')setupLevel(levelIndex);if(e.key==='1'||e.key==='2'||e.key==='3'){selected.col=Number(e.key)-1;selected.index=0;render();}});
+
+const oceanCanvas=$('oceanCanvas'),oceanCtx=oceanCanvas.getContext('2d');let oceanW=0,oceanH=0,oceanFrame=0;
+const bubbles=Array.from({length:34},(_,i)=>({x:(i*97)%1200,y:(i*53)%900,r:1+(i%4),speed:.18+(i%5)*.07,phase:i}));
+function resizeOcean(){const dpr=Math.min(window.devicePixelRatio||1,2);oceanW=window.innerWidth;oceanH=window.innerHeight;oceanCanvas.width=Math.floor(oceanW*dpr);oceanCanvas.height=Math.floor(oceanH*dpr);oceanCtx.setTransform(dpr,0,0,dpr,0,0);}
+function paintOcean(){
+ if(!oceanCtx)return;oceanFrame+=.006;oceanCtx.clearRect(0,0,oceanW,oceanH);
+ for(let layer=0;layer<3;layer++){oceanCtx.beginPath();const base=oceanH*(.73+layer*.075);oceanCtx.moveTo(0,base);for(let x=0;x<=oceanW+12;x+=12){const y=base+Math.sin(x*.009+oceanFrame*(1+layer*.2)+layer)*7+Math.sin(x*.021-oceanFrame*.7)*3;oceanCtx.lineTo(x,y);}oceanCtx.lineTo(oceanW,oceanH);oceanCtx.lineTo(0,oceanH);oceanCtx.closePath();oceanCtx.fillStyle=['rgba(23,75,87,.22)','rgba(16,55,68,.24)','rgba(7,33,48,.35)'][layer];oceanCtx.fill();}
+ const shipX=oceanW*.76,shipY=oceanH*.82;oceanCtx.save();oceanCtx.translate(shipX,shipY);oceanCtx.strokeStyle='rgba(202,164,100,.22)';oceanCtx.fillStyle='rgba(5,20,29,.35)';oceanCtx.lineWidth=2;oceanCtx.beginPath();oceanCtx.moveTo(-100,0);oceanCtx.lineTo(85,0);oceanCtx.lineTo(60,28);oceanCtx.lineTo(-65,28);oceanCtx.closePath();oceanCtx.fill();oceanCtx.stroke();oceanCtx.beginPath();oceanCtx.moveTo(-12,0);oceanCtx.lineTo(-12,-90);oceanCtx.moveTo(28,0);oceanCtx.lineTo(28,-65);oceanCtx.moveTo(-12,-84);oceanCtx.lineTo(48,-25);oceanCtx.moveTo(28,-60);oceanCtx.lineTo(-24,-18);oceanCtx.stroke();oceanCtx.restore();
+ bubbles.forEach(b=>{b.y-=b.speed;if(b.y<-10)b.y=oceanH+10;oceanCtx.beginPath();oceanCtx.arc((b.x+Math.sin(oceanFrame+b.phase)*12)%(oceanW+1),b.y,b.r,0,Math.PI*2);oceanCtx.strokeStyle='rgba(158,205,196,.3)';oceanCtx.lineWidth=1;oceanCtx.stroke();});
+ requestAnimationFrame(paintOcean);
+}
+window.addEventListener('resize',resizeOcean,{passive:true});resizeOcean();requestAnimationFrame(paintOcean);
+
 })();

@@ -19,3 +19,9 @@ main{padding:45px 0 55px}.panel,.game-panel{background:linear-gradient(145deg,#1
 /* Animated underwater illustration layer */
 #oceanCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.42}
 .shell{z-index:1}
+
+.cannon-track{height:22px;margin:15px 0 9px;position:relative;border:1px solid #526b70;border-radius:14px;background:repeating-linear-gradient(90deg,#172f39 0 18px,#294752 19px 20px);overflow:hidden}
+#cannonBallast{position:absolute;left:8%;top:-4px;color:#e7bd78;font-size:22px;line-height:24px;text-shadow:0 0 9px #f3bf6c;transition:left .45s ease;transform:translateX(-50%)}
+button:focus-visible{outline:2px solid #f0cb87;outline-offset:3px}
+.bead:focus-visible{outline:2px solid #fff2c8;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#oceanCanvas{opacity:.12}}

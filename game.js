@@ -11,7 +11,7 @@ clearInterval(timerId);levelIndex=index;const cfg=levels[index];beads=cfg.values
 selected={col:0,index:Math.max(0,beads[0].findIndex(Boolean))};remaining=cfg.time;stability=100;mirror=false;cannonTick=0;finished=false;started=true;
 $('intro').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
 $('levelEyebrow').textContent=cfg.eyebrow;$('levelTitle').textContent=cfg.name;$('instruction').textContent=cfg.guide;$('stage').textContent=String(index+1).padStart(2,'0')+'—02';
-$('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';
+$('hazardText').textContent=index?'CANNON BALLAST: rolling across the gun deck. Avoid unstable timing.':'The hold is calm. Use this time to learn the rigging.';$('mirrorBtn').classList.toggle('hidden',!cfg.hazard);
 render();timerId=setInterval(tick,1000);
 }
 function value(col,i){return levels[levelIndex].values[col][i];}
@@ -32,7 +32,7 @@ beads[c][i]=false;beads[c][n]=true;selected.index=n;playTone(270+value(c,n)*60);
 }
 function select(c,i){if(finished)return;selected={col:c,index:i};render();playTone(180);}
 function tick(){
-if(finished)return;remaining--;if(levelIndex===1){cannonTick++;if(cannonTick%7===0){stability=Math.max(0,stability-7);$('hazardText').textContent='CANNON BALLAST SHIFT! Stability dropping — finish the ledger!';}if(cannonTick%11===0){mirror=!mirror;$('hazardText').textContent=mirror?'MIRROR PANELS ROTATED 45° — the rails are shifting!':'Mirrors return to alignment. Keep balancing!';$('abacus').style.transform=mirror?'skewY(-1deg)':'none';}}
+if(finished)return;remaining--;if(levelIndex===1){cannonTick++;if(cannonTick%7===0){stability=Math.max(0,stability-7);$('hazardText').textContent='CANNON BALLAST SHIFT! Stability dropping — finish the ledger!';}if(cannonTick%11===0){mirror=!mirror;$('hazardText').textContent=mirror?'MIRROR PANELS ROTATED 45° — the rails are shifting!':'Mirrors return to alignment. Keep balancing!';$('abacus').classList.toggle('mirrors-turned',mirror);}}
 else if(remaining%15===0){$('hazardText').textContent='The tide is rising. Keep your sums aligned.';}
 if(remaining<=0||stability<=0){end(false);return;}render();
 }
@@ -43,6 +43,7 @@ function end(win){finished=true;clearInterval(timerId);$('game').classList.add('
 function playTone(freq){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.12);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.12);}catch(e){}}
 $('startBtn').addEventListener('click',()=>setupLevel(0));$('restartBtn').addEventListener('click',()=>setupLevel(levelIndex));$('againBtn').addEventListener('click',()=>setupLevel(levelIndex));$('nextBtn').addEventListener('click',()=>{if(levelIndex===0)setupLevel(1);else setupLevel(0);});$('lockBtn').addEventListener('click',lock);$('leftBtn').addEventListener('click',()=>move(-1));$('rightBtn').addEventListener('click',()=>move(1));
 $('abacus').addEventListener('click',e=>{const bead=e.target.closest('.bead');if(bead)select(Number(bead.dataset.col),Number(bead.dataset.index));else{const col=e.target.closest('.column');if(col)select(Number(col.dataset.col),selected.index);}});
+$('mirrorBtn').addEventListener('click',()=>{if(levelIndex!==1||finished)return;mirror=!mirror;$('hazardText').textContent=mirror?'MIRROR PANELS ROTATED 45° — the reflected rigging has shifted!':'Mirror panels returned to their original alignment.';$('abacus').classList.toggle('mirrors-turned',mirror);playTone(430);});
 $('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundLabel').textContent=sound?'SOUND ON':'SOUND OFF';$('soundBtn').textContent=sound?'♫':'♪';});
 document.addEventListener('keydown',e=>{if(!started||finished)return;if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.key==='Enter')lock();if(e.key.toLowerCase()==='r')setupLevel(levelIndex);if(e.key==='1'||e.key==='2'||e.key==='3'){selected.col=Number(e.key)-1;selected.index=0;render();}});
 })();

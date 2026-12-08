@@ -9,6 +9,13 @@ Slide the rigging beads to make every abacus column equal its ledger target. Sea
 - **Level 1 — The Calibration Hold:** a guided training deck with three sum columns and a generous countdown.
 - **Level 2 — The Cannon Gauntlet:** a high-pressure lower deck. Cannon ballast reduces deck stability and mirror panels rotate during the challenge.
 
+
+## Example winning combinations
+- **Level 1:** Column A = 2 + 3, Column B = 2 + 3, Column C = 3.
+- **Level 2:** Column A = 3 + 4, Column B = 2 + 3, Column C = 3 + 4.
+
+You may use other combinations where the bead weights allow the same target. Each column must match at the moment you press **Lock the Ledger**.
+
 ## Controls
 - Mouse/touch: tap a bead to add it to or remove it from the column. Use the slide buttons to move an active bead along its rail.
 - Keyboard: **← / →** slide the selected bead, **1–3** select a column, **Enter** locks the ledger, **R** restarts the level.
